@@ -15,6 +15,7 @@
 
   var GROUPS = {
     work: [
+      { id: "warp", label: "Warp & Will", href: "warp-and-will.html" },
       { id: "winx", label: "Winx Club", href: "winx.html" },
       { id: "macbeth", label: "Macbeth", href: "macbeth.html" },
       { id: "bng", label: "Bugs 'N' Guns", href: "bugs-n-guns.html" }

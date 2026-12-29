@@ -20,6 +20,15 @@ Cada hueco pendiente en la web tiene un **ID** visible (recuadro naranja con ray
 | `BNG-PROTO-ELECTROPLASM-VIDEO` | `bng-prototyping.html` | Vídeo de Electroplasm (en Wix usaba el mismo vídeo privado) |
 | `BNG-BLINKBALL-VIDEO` | `bng-blinkball.html` | (Opcional) vídeo de gameplay de BlinkBall |
 
+## Warp & Will (`warp-and-will.html`)
+
+En desarrollo. La página no muestra huecos; faltan por confirmar o añadir en `build.py`:
+
+- Rol definitivo, estudio y equipo (número y roles).
+- Créditos de arte, animación, música y sonido.
+- Enlaces públicos (tienda, tráiler, redes) y fecha de lanzamiento, cuando los haya.
+- Key art 16:9: ahora la tarjeta de la home usa un recorte de una captura.
+
 ## Cómo sustituirlos
 
 - **Imagen:** copia el archivo en `assets/img/…` y cambia el bloque `<div class="ph" …>…</div>` por:

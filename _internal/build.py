@@ -46,6 +46,11 @@ def fig(src, alt, caption=None, link=None, zoom=True):
     return f'<figure><div class="media">{im}</div>{cap}</figure>'
 
 
+def gallery(imgs):
+    cols = 2 if len(imgs) % 2 == 0 else 3
+    return f'<div class="gallery cols-{cols}">' + "".join(f'<figure class="media"><img src="{src}" alt="{alt}" loading="lazy" decoding="async" class="zoomable"></figure>' for src, alt in imgs) + "</div>"
+
+
 SHOW_PLACEHOLDERS = False  # True shows the pending-content boxes listed in PENDIENTES.md
 
 
@@ -342,6 +347,7 @@ def tile(href, img, eyebrow, name, role, tags, cls="", badge=""):
 
 
 DISCIPLINES = ["Gameplay mechanics &amp; 3Cs", "Combat", "Enemies &amp; AI", "Prototyping", "Level design", "Tools"]
+DEV_BADGE = '<span class="tile-badge dev"><span class="dot" aria-hidden="true"></span>In development</span>'
 BIG_BADGE = '<span class="tile-badge"><img src="assets/img/logos/big-award.webp" alt="" width="22" height="22">Best Student Game · BIG 2023</span>'
 
 home = f"""
@@ -352,7 +358,7 @@ home = f"""
     <p class="eyebrow">Technical Game Designer · Madrid</p>
     <h1>Designing how<br>games <span>play.</span></h1>
     <ul class="disc" aria-label="Disciplines">{''.join(f'<li>{d}</li>' for d in DISCIPLINES)}</ul>
-    <p class="now"><span class="dot" aria-hidden="true"></span><span>Currently developing <strong>Warp&amp;Will</strong></span></p>
+    <p class="now"><span class="dot" aria-hidden="true"></span><span>Currently developing <a href="warp-and-will.html"><strong>Warp &amp; Will</strong></a></span></p>
     <p class="hero-lead">I'm Álvaro Calvo García-Arias. I design, prototype and iterate gameplay in Unreal Engine 5 and Unity, and build the in-engine tools that speed up the team.</p>
     <div class="actions"><a class="btn btn-accent" href="#work">View work</a><a class="btn" href="contact.html">Get in touch</a></div>
   </div>
@@ -367,7 +373,7 @@ home = f"""
 
 <section class="wrap sec" id="work">
   <div class="sec-head"><p class="eyebrow">01 · Selected work</p><h2>Games I've shaped</h2></div>
-  <div class="tiles">{tile("winx.html", "assets/img/thumbs/-eAMfL_nJto.webp", "Iron Frog Studios · 2025 — 2026", "Winx Club", "Game Designer · Combat Designer", ["Core mechanics", "Level blockouts", "Combat arenas", "Enemies &amp; bosses"], "wide")}{tile("macbeth.html", "assets/img/thumbs/5_zhbJUPkPs.webp", "Divertifica · 2023 — 2025", "Macbeth", "Game Designer · Technical Designer", ["3Cs", "Dimension-shift mechanic", "Puzzles", "Level design"])}{tile("bugs-n-guns.html", "assets/img/thumbs/Yzam-WWlWpI.webp", "Blinkshot · 2023", "Bugs 'N' Guns", "Game Designer · Technical Designer", ["Game design", "Prototyping", "Level design", "Enemy AI"], badge=BIG_BADGE)}</div>
+  <div class="tiles">{tile("warp-and-will.html", "assets/img/warp-and-will/cover.webp", "Personal project · 2026 — Present", "Warp &amp; Will", "Game Designer · Creative Director", ["Local co-op", "Portals &amp; telekinesis", "Puzzle design", "Co-op camera"], badge=DEV_BADGE)}{tile("winx.html", "assets/img/thumbs/-eAMfL_nJto.webp", "Iron Frog Studios · 2025 — 2026", "Winx Club", "Game Designer · Combat Designer", ["Core mechanics", "Level blockouts", "Combat arenas", "Enemies &amp; bosses"])}{tile("macbeth.html", "assets/img/thumbs/5_zhbJUPkPs.webp", "Divertifica · 2023 — 2025", "Macbeth", "Game Designer · Technical Designer", ["3Cs", "Dimension-shift mechanic", "Puzzles", "Level design"])}{tile("bugs-n-guns.html", "assets/img/thumbs/Yzam-WWlWpI.webp", "Blinkshot · 2023", "Bugs 'N' Guns", "Game Designer · Technical Designer", ["Game design", "Prototyping", "Level design", "Enemy AI"], badge=BIG_BADGE)}</div>
 </section>
 
 <section class="sec" id="personal">
@@ -406,7 +412,7 @@ write("index.html", "Álvaro Calvo García-Arias — Technical Game Designer",
       "", "home", home, header="over")
 
 # ================================================================ WINX
-winx = case_head("<a href=\"index.html#work\">Selected work</a> · 01", "Winx Club: The Magic Is Back",
+winx = case_head("<a href=\"index.html#work\">Selected work</a> · 02", "Winx Club: The Magic Is Back",
     "Out now on PC, PS5 and Nintendo Switch. An experience that feels both familiar and entirely new: players explore some of the most beloved and iconic locations of the Winx universe and can freely switch between all six fairies, each with their own distinctive magical abilities, to overcome enemies and puzzles in creative new ways.",
     btn("https://store.steampowered.com/app/4007490/", "Get it on Steam", True, IMG_STEAM)) + case_grid(
     sheet([("Role", "Game Designer · Combat Designer"), ("Studio", "Iron Frog Studios"), ("Publisher", "Maximum Entertainment"), ("Genre", "Action-Adventure"),
@@ -429,7 +435,7 @@ write("winx.html", "Winx Club: The Magic Is Back — Álvaro Calvo García-Arias
 
 # ================================================================ MACBETH
 ITCH_MACBETH = "https://divertifica.itch.io/macbeth-seeds-of-fate"
-macbeth = case_head("<a href=\"index.html#work\">Selected work</a> · 02", "Macbeth: Seeds of Fate",
+macbeth = case_head("<a href=\"index.html#work\">Selected work</a> · 03", "Macbeth: Seeds of Fate",
     "An interactive 3D adventure in which players explore the environment and solve puzzles to unravel the story of Macbeth. You incarnate Shakespeare, who, with the help of some supernatural powers, must travel between two realities to discover and write the incredible play Macbeth.",
     btn(ITCH_MACBETH, "Play on Itch.io", True, IMG_ITCH))+ case_grid(
     sheet([("Role", "Game Designer · Technical Designer"), ("Studio", "Divertifica"),
@@ -493,7 +499,7 @@ contrib_list = "".join(f"""
 phases = "".join(f"<li><strong>{a}</strong><span>{b}</span></li>" for a, b in
                  [("Core design &amp; first playable", "Feb — May 2023"), ("Alpha", "May — Jul 2023"), ("Beta", "Jul — Sep 2023"), ("Gold", "Sep — late Oct 2023")])
 
-bng = case_head("<a href=\"index.html#work\">Selected work</a> · 03", "Bugs 'N' Guns",
+bng = case_head("<a href=\"index.html#work\">Selected work</a> · 04", "Bugs 'N' Guns",
     "A third-person co-op shooter where players take on the role of interplanetary garbage disposers. Their task is to escort a train through a hostile alien environment, using elemental weapons and combinations to fight against a mysterious race of insects.",
     btn(STEAM_BNG, "Get it on Steam", True, IMG_STEAM) + AWARD_INLINE) + SUBNAV + case_grid(
     sheet([("Role", "Game Designer · Technical Designer"), ("Studio", "Blinkshot"), ("Context", "Master's Degree final project"),
@@ -562,6 +568,62 @@ def design_case(title, tags, notion_url, media, challenge, iterations, final, ex
       <div class="cps">{col("Challenge", challenge)}{col("Iterations", iterations)}{col("Final design", final, " final")}</div>{extra}
     </article>"""
 
+
+# ================================================================ WARP & WILL (in development)
+WW = "assets/img/warp-and-will/"
+
+
+def ww_case(title, tags, challenge, iterations, final):
+    return design_case(title, tags, None, "", [challenge], [iterations], [final])
+
+
+warp = case_head("<a href=\"index.html#work\">Selected work</a> · 01", "Warp &amp; Will",
+    "A local co-op puzzle game where one player bends space with portals and the other moves matter with his mind.",
+    '<span class="dev-badge"><span class="dot" aria-hidden="true"></span>In development</span>') + case_grid(
+    sheet([("Role", "Game Designer · Creative Director"), ("Context", "Personal project"), ("Genre", "Co-op puzzle-platformer"),
+           ("Players", "2, local co-op"), ("Platform", "PC (Windows)"), ("Engine", "Unity 6"), ("Languages", "English, Spanish"),
+           ("Status", "In development, playable demo"), ("Date", "Sep 2026 — Present")],
+          logo=(WW + "logo.webp", "Warp &amp; Will")),
+    f"""{fig(WW + "shield-lift.webp", "Will lifts Warp on a box beside a laser beam")}
+    <h2>About this game</h2>
+    <div class="prose">
+      <p>Warp, a vain young wizard, and Will, a dry old monk, are locked up in the same ruined tower. Warp opens portals; Will lifts objects with telekinesis.</p>
+      <p>Neither can escape alone: I design the puzzles so that they need both abilities, and momentum carries through every portal.</p>
+    </div>
+    <div class="duo">
+      <figure class="reveal"><div class="duo-art"><img src="{WW}warp.webp" alt="Warp, a young wizard" width="249" height="386" loading="lazy" decoding="async"></div><figcaption><h3>Warp</h3><p>Opens portals that carry momentum and can redirect a laser.</p></figcaption></figure>
+      <figure class="reveal"><div class="duo-art"><img src="{WW}will.webp" alt="Will, an old monk" width="189" height="274" loading="lazy" decoding="async"></div><figcaption><h3>Will</h3><p>Lifts objects with telekinesis: to raise Warp, block a laser or build a way up.</p></figcaption></figure>
+    </div>
+    <h2>My contributions</h2>
+    {numbered(["<strong>Concept and pillars:</strong> one verb split between two players, with puzzles that need both.",
+               "<strong>Level design direction:</strong> three level structures (single idea, horizontal, big room), pacing and difficulty order for the demo.",
+               "<strong>Portals, telekinesis and physics:</strong> the rules of each one and how they connect, including contact and momentum through portals.",
+               "<strong>Co-op camera:</strong> continuous zoom, split screen and action framing.",
+               "<strong>Onboarding:</strong> reworked the first level after watching players get stuck.",
+               "<strong>Playtesting:</strong> ran playtests, including a public event, and turned what I saw into level and system changes.",
+               "<strong>Fair puzzles:</strong> dying or breaking an object is never the solution."])}
+    <h2>In game</h2>
+    {gallery([(WW + "laser-through-portals.webp", "A laser redirected through two portals opens the exit"),
+              (WW + "blocking-the-beam.webp", "Will blocks a laser with a floating box"),
+              (WW + "lifting-warp.webp", "Will raises Warp towards a high ledge")])}
+    <h2>Design decisions</h2>
+    {ww_case("A camera for two players who split up", ["Camera", "Co-op"],
+        "Both players need to see their own character and what their partner is doing, even at opposite ends of a room.",
+        "I started with a fixed zoom and a split screen. Splitting too early hid the ceilings Warp has to aim at, so the camera now zooms out first. I then made it frame what matters: where a portal will open, or the box Will is moving. Portal loops made it pump in and out, so it now holds the exit portal in frame for a second.",
+        "One shared view that opens up as players separate and only splits when they no longer fit, plus an option to always show the whole room.")}
+    {ww_case("The Stack: less juggling, more teamwork", ["Level design", "Playtesting"],
+        "Will catches falling boxes in mid-air and builds a tower to lift Warp to the exit.",
+        "While testing it with another designer, I wanted a second route to work: climb as high as possible, then jump into a portal and use the momentum. I lowered the exit ledge and made more floor portal-ready. At a public event I saw players spend too long juggling boxes.",
+        "The tower still needs four boxes, but two now wait on a wider central pillar and only two have to be caught in the air. There are three dispensers instead of four.")}
+    {ww_case("Teaching portals and telekinesis in the first room", ["Onboarding", "Feedback"],
+        "Some players didn't see where portals could go, or that the first box belonged on the button.",
+        "The first visual cues were too loud for me, so I looked for something quieter that lived in the world.",
+        "While Warp aims, the wall runes glow in the colour of the portal about to open. While Will holds the box, a ghost box appears on the button, only until it is first pressed. The camera also starts close and opens up when a player leaves their cell.")}""") + """
+<section class="wrap section"><nav data-pager="work" aria-label="More projects"></nav></section>
+"""
+write("warp-and-will.html", "Warp & Will — Álvaro Calvo García-Arias",
+      "Warp & Will, a local co-op puzzle game in development: one player opens portals, the other lifts objects with telekinesis. Concept, level design, co-op camera and onboarding.",
+      "work", "warp", warp, og=WW + "shield-lift.webp")
 
 # ================================================================ BNG game design
 gd_index = side_index([("role", "My role"), ("vision", "Shared vision"), ("in-practice", "Pillars in practice"), ("elements", "Elements &amp; weapons")],
@@ -947,11 +1009,6 @@ project("against-the-clock", "Against The Clock", "EYnCGiVuaXQ", None, "BSc solo
         ["All the design.", "All the programming.", "All the art."],
         "Against The Clock, my first Unreal Engine game: a solo project for my BSc in Game Design and Development.",
         other="My first videogame in Unreal Engine.")
-
-def gallery(imgs):
-    cols = 2 if len(imgs) % 2 == 0 else 3
-    return f'<div class="gallery cols-{cols}">' + "".join(f'<figure class="media"><img src="{src}" alt="{alt}" loading="lazy" decoding="async" class="zoomable"></figure>' for src, alt in imgs) + "</div>"
-
 
 def itch_project(slug, name, eyebrow, lead, rows, itch, media, about, intro, items, desc, og):
     main = f"""{media}
