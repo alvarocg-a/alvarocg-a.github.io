@@ -352,7 +352,7 @@ home = f"""
     <p class="eyebrow">Technical Game Designer · Madrid</p>
     <h1>Designing how<br>games <span>play.</span></h1>
     <ul class="disc" aria-label="Disciplines">{''.join(f'<li>{d}</li>' for d in DISCIPLINES)}</ul>
-    <p class="now"><span class="dot" aria-hidden="true"></span><span>Currently working as a <strong>freelance</strong> Technical Game Designer</span></p>
+    <p class="now"><span class="dot" aria-hidden="true"></span><span>Currently developing <strong>Warp&amp;Will</strong></span></p>
     <p class="hero-lead">I'm Álvaro Calvo García-Arias. I design, prototype and iterate gameplay in Unreal Engine 5 and Unity, and build the in-engine tools that speed up the team.</p>
     <div class="actions"><a class="btn btn-accent" href="#work">View work</a><a class="btn" href="contact.html">Get in touch</a></div>
   </div>
