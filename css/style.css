@@ -167,7 +167,7 @@ body[data-header="over"]:not(.scrolled):not(.nav-open) .hdr::before { opacity: 0
 .tile-go svg { width: 18px; height: 18px; }
 .tile:hover .tile-go, .tile:focus-visible .tile-go { transform: none; opacity: 1; }
 .tile-badge { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; background: rgba(var(--bg-rgb), .8); border: 1px solid var(--line-strong); font-size: .72rem; }
-.tile-badge img { width: 22px; height: 22px; }
+.tile-badge img { position: static; width: 22px; height: 22px; }
 .tile-badge.dev { padding: 7px 12px; }
 .tile-badge .dot, .dev-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
 .dev-badge { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid var(--line-strong); font-size: .85rem; }
